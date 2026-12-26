@@ -1,44 +1,24 @@
-/* Each piece of work has a gradient. The one on screen colours the whole page. */
-@property --c {
-  syntax: '<color>';
-  inherits: true;
-  initial-value: #6d28d9;
-}
-@property --side {
-  syntax: '<color>';
-  inherits: true;
-  initial-value: #b8209c;
-}
-@property --deep {
-  syntax: '<color>';
-  inherits: true;
-  initial-value: #190c40;
-}
-@property --glow {
-  syntax: '<color>';
-  inherits: true;
-  initial-value: #ff8a3d;
-}
+/* One dark blue gradient for the whole page. */
 :root:has(.home) {
   scroll-snap-type: y mandatory;
 }
 .home {
-  --tint: color-mix(in oklab, var(--deep) 62%, #000);
+  --deep: #070d24;
+  --side: #15377f;
+  --c: #2450c8;
+  /* Light blue, for the few things that need to stand out. */
+  --glow: #93c0ff;
+  --tint: #050919;
   --rule: #ffffff26;
   --strong: #fff;
   --soft: #ffffffc4;
   color-scheme: dark;
   display: grid;
   grid-template-columns: clamp(300px, 29vw, 430px) minmax(0, 1fr);
-  --sweep: linear-gradient(100deg, var(--c), var(--side));
+  --sweep: linear-gradient(100deg, var(--c), #1b429f);
   background: var(--tint);
   color: var(--strong);
   font-size: 16px;
-  transition:
-    --c 0.7s ease,
-    --side 0.7s ease,
-    --deep 0.7s ease,
-    --glow 0.7s ease;
 
   :focus-visible {
     outline-offset: 2px;
@@ -55,19 +35,7 @@
   height: 100svh;
   min-height: 540px;
   align-self: start;
-  /* The same gradient as the screen beside it, almost out. */
-  background:
-    radial-gradient(
-      90% 34% at 10% 100%,
-      color-mix(in oklab, var(--glow) 34%, transparent),
-      transparent
-    ),
-    radial-gradient(
-      120% 46% at 90% 92%,
-      color-mix(in oklab, var(--side) 46%, transparent),
-      transparent
-    ),
-    var(--tint);
+  background: radial-gradient(120% 40% at 60% 104%, #15377f99, transparent), var(--tint);
 }
 .me,
 .index {
@@ -211,28 +179,26 @@
   color: #fff;
   overflow: clip;
 
-  /* Wide soft bands, tilted and drifting. Bright in the middle, where the demo is, and dark
-     above and below it, where the words are. */
+  /* Wide soft bands behind the demo, tilted and drifting very slowly. */
   &::before {
     content: '';
     position: absolute;
     z-index: -1;
     inset: -30%;
     background:
-      radial-gradient(34% 13% at 62% 60%, var(--glow), transparent),
-      radial-gradient(52% 17% at 44% 52%, var(--side), transparent),
-      radial-gradient(60% 21% at 60% 47%, var(--c), transparent),
-      radial-gradient(46% 16% at 30% 66%, var(--c), transparent);
+      radial-gradient(38% 13% at 62% 58%, #2f6bd4b3, transparent),
+      radial-gradient(56% 20% at 46% 54%, #1d469fcc, transparent),
+      radial-gradient(60% 24% at 56% 48%, var(--side), transparent);
     rotate: -24deg;
-    animation: drift 22s ease-in-out infinite alternate;
+    animation: drift 40s ease-in-out infinite alternate;
   }
 }
 @keyframes drift {
   from {
-    transform: translate(-4%, 2%) scale(1);
+    transform: translate(-3%, 2%);
   }
   to {
-    transform: translate(5%, -3%) scale(1.14) rotate(9deg);
+    transform: translate(3%, -2%) rotate(5deg);
   }
 }
 .reel-body {

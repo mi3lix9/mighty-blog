@@ -4,7 +4,7 @@ import type { DemoProps, PostComponent, PostMeta } from './types'
 
 /**
  * A post is a folder:
- *   meta.ts            title, date and colour
+ *   meta.ts            title and date
  *   Cover.tsx          what plays on the home page
  *   Post.tsx           the post, free to look and behave as it likes
  *   post.css           its styles, linked in the page's head so it never shows unstyled

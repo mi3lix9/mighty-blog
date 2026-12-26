@@ -130,7 +130,6 @@ export default {
   id: 'nawah',
   kind: 'app',
   date: '2026-12-16',
-  colors: { deep: '#2b0a4f', main: '#9a1fb5', side: '#5b2be0', glow: '#ff74b8' },
   href: 'https://github.com/mi3lix9/nawah',
   simulated: true,
   text: {

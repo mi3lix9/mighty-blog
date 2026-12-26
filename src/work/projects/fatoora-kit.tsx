@@ -102,7 +102,6 @@ export default {
   id: 'fatoora-kit',
   kind: 'library',
   date: '2026-12-09',
-  colors: { deep: '#062c38', main: '#0f766e', side: '#3f37c9', glow: '#35c9a5' },
   href: 'https://github.com/mi3lix9/fatoora-kit',
   simulated: true,
   text: {

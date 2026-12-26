@@ -1,7 +1,7 @@
 import { useHotkeys } from '@tanstack/react-hotkeys'
 import { Link } from '@tanstack/react-router'
 import { LayoutGroup, motion, useInView } from 'motion/react'
-import { type CSSProperties, useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { formatDate, type Locale, SITE } from '#/i18n'
 import { LocaleSwitch } from '#/kit/LocaleSwitch'
 import { WORK } from '#/work'
@@ -9,13 +9,6 @@ import { KINDS, type Kind, type Work } from '#/work/types'
 
 type Filter = 'all' | Kind
 const FILTERS: Filter[] = ['all', ...KINDS]
-const paint = ({ colors }: Work) =>
-  ({
-    '--c': colors.main,
-    '--side': colors.side,
-    '--deep': colors.deep,
-    '--glow': colors.glow,
-  }) as CSSProperties
 
 /**
  * Two sides that move together: who I am and everything I made on one, and on the other each
@@ -51,7 +44,7 @@ export function Home({ locale }: { locale: Locale }) {
   }
 
   return (
-    <div className="home" style={paint(current)} data-live={live || undefined}>
+    <div className="home" data-live={live || undefined}>
       <div className="side">
         <header className="me">
           <h1>{site.name}</h1>
@@ -139,13 +132,7 @@ function Reel({
   }, [active, onSeen, work.id])
 
   return (
-    <section
-      ref={ref}
-      id={work.id}
-      className="reel"
-      style={paint(work)}
-      data-active={active || undefined}
-    >
+    <section ref={ref} id={work.id} className="reel" data-active={active || undefined}>
       <div className="reel-body">
         <header>
           <h2>

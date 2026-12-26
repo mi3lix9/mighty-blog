@@ -9,7 +9,6 @@ const posts = POSTS.map(
     id: meta.slug,
     kind: 'writing',
     date: meta.date,
-    colors: meta.colors,
     text: {
       en: { ...meta.text.en, body: meta.text.en.summary },
       ar: { ...meta.text.ar, body: meta.text.ar.summary },

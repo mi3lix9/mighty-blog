@@ -99,7 +99,6 @@ export default {
   id: 'orpc-mcp',
   kind: 'library',
   date: '2025-06-19',
-  colors: { deep: '#3b0b22', main: '#c2361a', side: '#a01c9f', glow: '#ffa24a' },
   href: 'https://github.com/mi3lix9/orpc-mcp',
   simulated: true,
   text: {

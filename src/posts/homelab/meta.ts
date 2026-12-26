@@ -3,7 +3,6 @@ import type { PostMeta } from '../types'
 export default {
   slug: 'homelab',
   date: '2026-12-26',
-  colors: { deep: '#190c40', main: '#6d28d9', side: '#b8209c', glow: '#ff8a3d' },
   repo: 'https://github.com/mi3lix9/meteor-homelab',
   text: {
     en: {

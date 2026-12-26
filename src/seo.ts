@@ -55,7 +55,6 @@ export function pageHead({
   title,
   description,
   image,
-  themeColor,
   post,
 }: {
   locale: Locale
@@ -63,7 +62,6 @@ export function pageHead({
   description: string
   /** Share picture, 1200 × 630. */
   image?: string
-  themeColor: string
   post?: { slug: string; date: string }
 }) {
   const site = SITE[locale].name
@@ -77,7 +75,7 @@ export function pageHead({
       { name: 'description', content: description },
       { name: 'author', content: AUTHOR.name },
       { name: 'robots', content: 'max-image-preview:large' },
-      { name: 'theme-color', content: themeColor },
+      { name: 'theme-color', content: '#070d24' },
       property('og:site_name', site),
       property('og:type', post ? 'article' : 'website'),
       property('og:title', title),

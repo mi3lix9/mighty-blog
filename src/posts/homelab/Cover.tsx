@@ -4,12 +4,11 @@ import { useWebGL } from '#/kit/webgl'
 import type { DemoProps } from '../types'
 import CoverDrawing from './CoverDrawing'
 import { STEP_IDS } from './data'
-import meta from './meta'
 import { THEMES } from './themes'
 
 const ServerModel = lazy(() => import('./story/ServerModel'))
-/** The post's own colours, sitting on this page's gradient. */
-const PALETTE = { ...THEMES['Tokyo Night'], bg: meta.colors.deep }
+/** The post's own colours, on the home page's blue. */
+const PALETTE = { ...THEMES['Tokyo Night'], bg: '#0a1430' }
 const LAST = STEP_IDS.length - 1
 /** Every step twice, so the model rests on each one before it moves on. */
 const RESTING = STEP_IDS.flatMap((_, step) => [step, step])

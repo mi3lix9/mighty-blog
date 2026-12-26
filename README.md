@@ -43,7 +43,7 @@ This makes a small working post. A post is a folder in `src/posts`, and adding t
 
 | File | What it holds |
 |---|---|
-| `meta.ts` | Title, date, and its gradient on the home page |
+| `meta.ts` | Title and date |
 | `Cover.tsx` | What plays on the home page, instead of a photo |
 | `Post.tsx` | The post. It can look and behave however it likes |
 | `post.css` | Its styles |
@@ -53,7 +53,7 @@ This makes a small working post. A post is a folder in `src/posts`, and adding t
 
 ## Add a project
 
-Add one file to `src/work/projects`. It holds the project's gradient, link, words in three languages, and a small demo. The demo gets `active`, which is true while it fills the screen. `useSequence` plays it step by step. The newest work comes first.
+Add one file to `src/work/projects`. It holds the project's link, words in three languages, and a small demo. The demo gets `active`, which is true while it fills the screen. `useSequence` plays it step by step. The newest work comes first.
 
 ## Shared pieces
 

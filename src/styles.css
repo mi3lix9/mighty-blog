@@ -1,6 +1,6 @@
 /* What every page shares. The home page and each post bring their own look. */
 :root {
-  --paper: #100a24;
+  --paper: #070d24;
   --ink: #fff;
   --display: 'Lalezar', 'IBM Plex Sans Arabic', sans-serif;
   --text: 'IBM Plex Sans Arabic', system-ui, sans-serif;
