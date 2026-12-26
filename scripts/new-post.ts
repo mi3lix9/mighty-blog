@@ -63,7 +63,6 @@ import { LocaleSwitch } from '#/kit/LocaleSwitch'
 import { ScrollStory, Step, StoryProvider, useStory } from '#/kit/ScrollStory'
 import type { PostProps } from '../types'
 import type { Copy } from './copy/types'
-import './post.css'
 
 export default function Post({ copy }: PostProps<Copy>) {
   return (

@@ -7,16 +7,23 @@ import type { PostComponent, PostMeta } from './types'
  *   meta.ts            title, date and band colours
  *   Cover.tsx          the live cover on the home page
  *   Post.tsx           the post, free to look and behave as it likes
+ *   post.css           its styles, linked in the page's head so it never shows unstyled
  *   copy/{en,ar,ja}.ts its words
  * Adding the folder is enough. Nothing else has to be registered.
  */
 const metas = import.meta.glob<PostMeta>('./*/meta.ts', { eager: true, import: 'default' })
 const covers = import.meta.glob<ComponentType>('./*/Cover.tsx', { eager: true, import: 'default' })
 const bodies = import.meta.glob<{ default: PostComponent }>('./*/Post.tsx')
+const styles = import.meta.glob<string>('./*/post.css', {
+  eager: true,
+  query: '?url',
+  import: 'default',
+})
 const copies = import.meta.glob<object>('./*/copy/{en,ar,ja}.ts', { import: 'default' })
 
 export interface Post {
   meta: PostMeta
+  styles: string
   Cover: ComponentType
   Body: LazyExoticComponent<PostComponent>
 }
@@ -24,6 +31,7 @@ export interface Post {
 export const POSTS: Post[] = Object.values(metas)
   .map((meta) => ({
     meta,
+    styles: styles[`./${meta.slug}/post.css`]!,
     Cover: covers[`./${meta.slug}/Cover.tsx`]!,
     Body: lazy(bodies[`./${meta.slug}/Post.tsx`]!),
   }))

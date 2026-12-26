@@ -3,7 +3,7 @@ import type { Copy } from './types'
 export default {
   hero: {
     title: 'サーバーは1台。システムも1つ。',
-    body: '積み重なった仮想マシンを、シンプルなNixOSサーバーひとつへ。安全に、一歩ずつ進めました。',
+    body: '積み重なった仮想マシンを、シンプルなNixOSサーバー1台にまとめるまで。安全に、一歩ずつ進めました。',
     hint: 'スクロールで始まります。サーバーはドラッグで回せます。',
   },
   stages: {
@@ -16,13 +16,13 @@ export default {
     nixos: {
       stage: 'ステージ1',
       title: 'NixOSを用意する',
-      body: '{nx}は、まず既存の仮想マシンの隣にもう1台として作りました。システム全体をコードで書き、Gitで管理しています。',
+      body: '{nx}は最初、既存のものと並ぶもう1台の仮想マシンとして作りました。システム全体をコードで書き、Gitで管理しています。',
       notes: { nx: '新しいシステム' },
     },
     containers: {
       stage: 'ステージ2',
       title: 'コンテナとVMを移す',
-      body: 'コンテナを{ub}から{nx}へ移し、{ha}はその中で動くVMになりました。グラフィックカードとUSBアダプターも続きます。',
+      body: 'コンテナを{ub}から{nx}へ移し、{ha}はその中で動くVMになりました。グラフィックカードとUSBアダプターも、続けて{nx}へ移しました。',
       notes: { ub: 'もう不要', nx: 'すべてを実行', ha: 'アドレスはそのまま' },
     },
     files: {
@@ -57,13 +57,13 @@ export default {
     goTo: '移動',
     theme: 'テーマ',
     vms: 'VM',
-    onMetal: '実機で動作',
+    onMetal: 'ベアメタル',
     step: 'ステップ',
     close: '閉じる',
   },
   vms: {
     nav: '仮想マシン',
-    title: '良くなる前に、一度悪くなった',
+    title: 'いったん悪化してから、良くなった',
     body: '途中の1ステージだけ、仮想マシンは始めたときより増えました。いつでも元のシステムに戻れるようにするための代償です。',
     axis: 'まだ必要なVM',
     chart: '各ステージ後に必要だった仮想マシンの数：3、4、3、2、1、1。',
@@ -76,14 +76,14 @@ export default {
     moment: { before: '移行前', after: '移行後' },
     view: '表示',
     views: { sticks: 'メモリ', chart: 'グラフ', table: '表' },
-    holder: '使い手',
+    holder: '使用元',
     change: '増減',
     names: {
       ubuntu: 'Ubuntu VM',
       stuck: '確保済みだが使えない',
       truenas: 'TrueNAS VM',
       homeAssistant: 'Home Assistant VM',
-      proxmox: 'Proxmoxとキャッシュ、空き',
+      proxmox: 'Proxmox本体・キャッシュ・空き',
       nixos: 'NixOS（すべてで共有）',
       cache: 'ディスクキャッシュ（最大）',
     },
@@ -102,7 +102,7 @@ export default {
     system: 'システム',
     apps: 'アプリ',
     files: 'ファイル',
-    health: { up: '稼働', down: '停止', risk: '残り1台' },
+    health: { up: '稼働', down: '停止', risk: 'コピー1つのみ' },
     state: { online: '稼働中', idle: '未使用', failed: '故障' },
     fail: '故障させる',
     table: '各ディスクが故障したときに動き続けるもの',
@@ -150,8 +150,8 @@ export default {
     title: '時間を戻す',
     body: '2台目のディスクは故障に備えるもの。スナップショットは失敗を取り消すもの。下の線の1本1本が、写真を戻せる時点です。',
     slider: '戻す時点',
-    result: '{when}の写真',
-    kinds: { hourly: '1時間ごとに24個', daily: '1日ごとに30個', monthly: '1か月ごとに6個' },
+    result: '{when}の状態の写真',
+    kinds: { hourly: '時間単位：24個', daily: '日単位：30個', monthly: '月単位：6個' },
   },
   settings: {
     nav: 'NixOSの設定',
@@ -171,10 +171,10 @@ export default {
     title: '「たぶん大丈夫」で済ませない',
     body: '大きな移動は、すべて元のデータと照合しました。',
     each: {
-      files: '個のファイルとフォルダー。大容量ディスクのシステムを替えたあとも、すべて揃っていました',
-      nvme: '個のファイル。NVMeを消去して使い回す前に照合し、違いはありませんでした',
-      homeAssistant: 'のHome Assistantのディスク。移行後も完全に一致しました',
-      oldVms: 'の古い仮想マシン。8 TBのディスクにコピーし、1バイトずつ照合しました',
+      files: 'ファイルとフォルダー。大容量ディスクを別のシステムに移したあとも、すべて揃っていました',
+      nvme: '照合したファイル。NVMeを消去して再利用する前に確認し、違いはありませんでした',
+      homeAssistant: 'Home Assistantのディスク。移行後も完全に一致しました',
+      oldVms: '古い仮想マシンのデータ。8 TBのディスクにコピーし、1バイトずつ照合しました',
     },
   },
   lessons: {
@@ -183,7 +183,7 @@ export default {
     each: [
       {
         title: '正常に終了するとは限らない',
-        body: 'Home Assistantは新しいVMの電源ボタンに反応せず、そのままでは再起動のたびに電源が切られるところでした。今は先に内側から終了させていて、約14秒で終わります。',
+        body: 'Home Assistantは新しいVMの電源ボタンに反応せず、そのままでは再起動のたびに強制的に電源を切られるところでした。今は先にVMの内側からシャットダウンしていて、約14秒で終わります。',
       },
       {
         title: 'ディスクの名前は入れ替わる',

@@ -3,7 +3,7 @@
   color-scheme: dark;
   --deep: color-mix(in srgb, var(--bg) 78%, #000);
   --bright: color-mix(in srgb, var(--fg) 45%, #fff);
-  --dim: color-mix(in srgb, var(--fg) 78%, var(--bg));
+  --dim: color-mix(in srgb, var(--fg) 88%, var(--bg));
   --line: color-mix(in srgb, var(--fg) 26%, var(--bg));
   --raised: color-mix(in srgb, var(--fg) 11%, var(--bg));
   --focus: linear-gradient(45deg, #33ccff, #00ff99);
@@ -733,7 +733,7 @@
     :is(a, button):is(:hover, :focus-visible) {
       background: var(--raised);
       color: var(--bright);
-      outline: 0;
+      outline-offset: -2px;
     }
     [aria-pressed='true'] {
       color: var(--bright);
@@ -826,6 +826,26 @@
     }
     .desk {
       padding-block: 30px;
+    }
+  }
+}
+
+/* Very small phones */
+@media (max-width: 360px) {
+  .homelab {
+    .bar :is(nav button, nav a, .bar-menu) {
+      min-width: 29px;
+    }
+    .bay {
+      padding: 5px;
+
+      small {
+        font-size: 13px;
+      }
+    }
+    .bay-name,
+    .bay-state {
+      padding-inline: 3px;
     }
   }
 }

@@ -9,10 +9,13 @@ export const Route = createFileRoute('/$locale/$slug')({
     return { copy: await loadCopy(params.slug, params.locale) }
   },
   head: ({ params }) => {
-    const meta = findPost(params.slug)?.meta
-    if (!meta || !isLocale(params.locale)) return {}
+    const post = findPost(params.slug)
+    if (!post || !isLocale(params.locale)) return {}
+    const { meta, styles } = post
     const { title, summary } = meta.text[params.locale]
     return {
+      // `precedence` makes React wait for the styles before it shows the post.
+      links: [{ rel: 'stylesheet', href: styles, precedence: 'post' }],
       meta: [
         { title: `${title} · Mighty Blog` },
         { name: 'description', content: summary },

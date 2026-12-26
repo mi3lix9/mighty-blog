@@ -28,6 +28,7 @@ This makes a small working post. A post is a folder in `src/posts`, and adding t
 | `meta.ts` | Title, date, and the colours of its band on the home page |
 | `Cover.tsx` | A live cover, instead of a photo |
 | `Post.tsx` | The post. It can look and behave however it likes |
+| `post.css` | Its styles |
 | `copy/en.ts`, `ar.ts`, `ja.ts` | Its words. All three share one type, so a missing translation is a type error |
 
 ## Shared pieces

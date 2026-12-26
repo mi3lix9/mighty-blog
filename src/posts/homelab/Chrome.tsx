@@ -26,13 +26,15 @@ export function Chrome({
 }) {
   const { active, count, progress, goTo } = useStory()
   const menu = useRef<HTMLDialogElement>(null)
-  const [open, setOpen] = useState(false)
+  const [open, setOpen] = useState<false | 'menu' | 'theme'>(false)
   const filled = useTransform(progress, [0, count - 1], [0, 1])
   const stage = STAGE_IDS[active - 1]
 
   useEffect(() => {
-    if (open) menu.current?.showModal()
-    else menu.current?.close()
+    if (!open) return menu.current?.close()
+    menu.current?.showModal()
+    const first = open === 'theme' ? '[aria-pressed=true]' : 'a'
+    menu.current?.querySelector<HTMLElement>(first)?.focus()
   }, [open])
 
   const forward = () => {
@@ -45,8 +47,8 @@ export function Chrome({
     [
       { hotkey: 'J', callback: forward },
       { hotkey: 'K', callback: back },
-      { hotkey: 'M', callback: () => setOpen(true) },
-      { hotkey: 'T', callback: () => setOpen(true) },
+      { hotkey: 'M', callback: () => setOpen('menu') },
+      { hotkey: 'T', callback: () => setOpen('theme') },
     ],
     { enabled: !open },
   )
@@ -55,7 +57,7 @@ export function Chrome({
     <>
       <header className="bar">
         <div>
-          <button type="button" className="bar-menu" aria-label={copy.chrome.menu} aria-haspopup="dialog" onClick={() => setOpen(true)}>
+          <button type="button" className="bar-menu" aria-label={copy.chrome.menu} aria-haspopup="dialog" onClick={() => setOpen('menu')}>
             ≡
           </button>
           <nav aria-label={copy.chrome.stages}>
