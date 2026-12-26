@@ -1,0 +1,35 @@
+import { type ComponentType, type LazyExoticComponent, lazy } from 'react'
+import type { Locale } from '#/i18n'
+import type { PostComponent, PostMeta } from './types'
+
+/**
+ * A post is a folder:
+ *   meta.ts            title, date and band colours
+ *   Cover.tsx          the live cover on the home page
+ *   Post.tsx           the post, free to look and behave as it likes
+ *   copy/{en,ar,ja}.ts its words
+ * Adding the folder is enough. Nothing else has to be registered.
+ */
+const metas = import.meta.glob<PostMeta>('./*/meta.ts', { eager: true, import: 'default' })
+const covers = import.meta.glob<ComponentType>('./*/Cover.tsx', { eager: true, import: 'default' })
+const bodies = import.meta.glob<{ default: PostComponent }>('./*/Post.tsx')
+const copies = import.meta.glob<object>('./*/copy/{en,ar,ja}.ts', { import: 'default' })
+
+export interface Post {
+  meta: PostMeta
+  Cover: ComponentType
+  Body: LazyExoticComponent<PostComponent>
+}
+
+export const POSTS: Post[] = Object.values(metas)
+  .map((meta) => ({
+    meta,
+    Cover: covers[`./${meta.slug}/Cover.tsx`]!,
+    Body: lazy(bodies[`./${meta.slug}/Post.tsx`]!),
+  }))
+  .sort((a, b) => b.meta.date.localeCompare(a.meta.date))
+
+export const findPost = (slug: string) => POSTS.find((post) => post.meta.slug === slug)
+
+export const loadCopy = (slug: string, locale: Locale) =>
+  copies[`./${slug}/copy/${locale}.ts`]!()
