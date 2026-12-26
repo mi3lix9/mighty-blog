@@ -1,0 +1,42 @@
+name: mighty-blog
+
+services:
+  blog:
+    build:
+      context: .
+      args:
+        VITE_SITE_URL: https://${BLOG_HOST:?missing in .env}
+    image: mighty-blog
+    container_name: mighty-blog
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    networks:
+      - traefik
+      - cloudflare-net
+    labels:
+      # At home: through Traefik
+      - traefik.enable=true
+      - traefik.docker.network=traefik
+      - traefik.http.routers.mighty-blog.rule=Host(`${BLOG_HOST}`)
+      - traefik.http.routers.mighty-blog.entrypoints=websecure
+      - traefik.http.routers.mighty-blog.tls=true
+      - traefik.http.services.mighty-blog.loadbalancer.server.port=8080
+      # From outside: through Cloudflare Tunnel
+      - dockflare.enable=true
+      - dockflare.hostname=${BLOG_HOST}
+      - dockflare.service=http://mighty-blog:8080
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://127.0.0.1:8080/en/"]
+      interval: 1m30s
+      timeout: 5s
+      retries: 2
+      start_period: 10s
+
+networks:
+  traefik:
+    external: true
+    name: traefik
+  cloudflare-net:
+    external: true
+    name: cloudflare-net

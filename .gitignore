@@ -3,4 +3,5 @@ dist
 .tanstack
 .DS_Store
 .env*
+!.env.example
 *.local

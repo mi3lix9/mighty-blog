@@ -17,6 +17,22 @@ VITE_SITE_URL=https://example.com bun run build  # plain HTML in dist/client, fo
 
 `VITE_SITE_URL` is the blog's address. Without it the build works, but leaves out what search engines and shared links need: canonical and language links, share pictures and the sitemap.
 
+## Host it with Docker
+
+`compose.yaml` fits [my server](https://github.com/mi3lix9/meteor-homelab): Traefik at home and a Cloudflare Tunnel, through DockFlare, from outside. It expects their two networks, `traefik` and `cloudflare-net`.
+
+```sh
+cp .env.example .env           # set BLOG_HOST
+docker compose up -d --build   # run it again after git pull, or after changing BLOG_HOST
+```
+
+Without Traefik, the image runs anywhere:
+
+```sh
+docker build --build-arg VITE_SITE_URL=https://example.com -t mighty-blog .
+docker run -d --restart unless-stopped -p 8080:8080 mighty-blog
+```
+
 ## Add a post
 
 ```sh
