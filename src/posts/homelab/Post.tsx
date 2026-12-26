@@ -61,7 +61,7 @@ export default function Homelab({ copy, locale }: PostProps<Copy>) {
         <Lessons copy={copy} />
       </main>
       <footer className="end">
-        <Link to="/$locale" params={{ locale }}>
+        <Link to="/$locale/" params={{ locale }}>
           {SITE[locale].home}
         </Link>
         <a href={meta.repo}>{copy.repo}</a>

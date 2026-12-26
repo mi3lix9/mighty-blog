@@ -9,6 +9,8 @@ export interface PostMeta {
   band: { background: string; ink: string; accent: string }
   repo?: string
   text: Record<Locale, { title: string; summary: string }>
+  /** What search results and shared links show: say what the post is about, in words people search. */
+  search: Record<Locale, { title: string; description: string }>
 }
 
 export interface PostProps<Copy> {

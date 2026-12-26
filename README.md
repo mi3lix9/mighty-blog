@@ -12,8 +12,10 @@ A blog where posts are built, not written. Each post is its own small world of 3
 bun install
 bun dev        # http://localhost:3000
 bun check      # types and tests
-bun run build  # plain HTML in dist/client, for any static host
+VITE_SITE_URL=https://example.com bun run build  # plain HTML in dist/client, for any static host
 ```
+
+`VITE_SITE_URL` is the blog's address. Without it the build works, but leaves out what search engines and shared links need: canonical and language links, share pictures and the sitemap.
 
 ## Add a post
 
@@ -30,6 +32,8 @@ This makes a small working post. A post is a folder in `src/posts`, and adding t
 | `Post.tsx` | The post. It can look and behave however it likes |
 | `post.css` | Its styles |
 | `copy/en.ts`, `ar.ts`, `ja.ts` | Its words. All three share one type, so a missing translation is a type error |
+
+`meta.ts` also has a `search` title and description. Write them in the words people search for. When the post is ready, run `bun share-images` next to `bun dev` to make its share pictures.
 
 ## Shared pieces
 

@@ -3,17 +3,25 @@ import type { CSSProperties } from 'react'
 import { formatDate, isLocale, SITE } from '#/i18n'
 import { LocaleSwitch } from '#/kit/LocaleSwitch'
 import { POSTS } from '#/posts'
+import { pageHead } from '#/seo'
+
+const shareImages = import.meta.glob<string>('../../share/*.jpg', {
+  eager: true,
+  query: '?url',
+  import: 'default',
+})
 
 export const Route = createFileRoute('/$locale/')({
   head: ({ params }) => {
-    const site = SITE[isLocale(params.locale) ? params.locale : 'en']
-    return {
-      meta: [
-        { title: site.blog },
-        { name: 'description', content: site.tagline },
-        { name: 'theme-color', content: '#ffc21a' },
-      ],
-    }
+    if (!isLocale(params.locale)) return {}
+    const { blog, tagline } = SITE[params.locale]
+    return pageHead({
+      locale: params.locale,
+      title: blog,
+      description: tagline,
+      image: shareImages[`../../share/${params.locale}.jpg`],
+      themeColor: '#ffc21a',
+    })
   },
   component: Home,
 })
@@ -32,7 +40,7 @@ function Home() {
         {POSTS.map(({ meta, Cover }) => (
           <Link
             key={meta.slug}
-            to="/$locale/$slug"
+            to="/$locale/$slug/"
             params={{ locale, slug: meta.slug }}
             className="band"
             style={

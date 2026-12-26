@@ -1,5 +1,5 @@
 import { type ComponentType, type LazyExoticComponent, lazy } from 'react'
-import type { Locale } from '#/i18n'
+import { LOCALES, type Locale } from '#/i18n'
 import type { PostComponent, PostMeta } from './types'
 
 /**
@@ -9,6 +9,7 @@ import type { PostComponent, PostMeta } from './types'
  *   Post.tsx           the post, free to look and behave as it likes
  *   post.css           its styles, linked in the page's head so it never shows unstyled
  *   copy/{en,ar,ja}.ts its words
+ *   share/*.jpg        pictures for shared links, made by `bun share-images`
  * Adding the folder is enough. Nothing else has to be registered.
  */
 const metas = import.meta.glob<PostMeta>('./*/meta.ts', { eager: true, import: 'default' })
@@ -19,11 +20,17 @@ const styles = import.meta.glob<string>('./*/post.css', {
   query: '?url',
   import: 'default',
 })
+const pictures = import.meta.glob<string>('./*/share/*.jpg', {
+  eager: true,
+  query: '?url',
+  import: 'default',
+})
 const copies = import.meta.glob<object>('./*/copy/{en,ar,ja}.ts', { import: 'default' })
 
 export interface Post {
   meta: PostMeta
   styles: string
+  shareImages: Partial<Record<Locale, string>>
   Cover: ComponentType
   Body: LazyExoticComponent<PostComponent>
 }
@@ -32,6 +39,9 @@ export const POSTS: Post[] = Object.values(metas)
   .map((meta) => ({
     meta,
     styles: styles[`./${meta.slug}/post.css`]!,
+    shareImages: Object.fromEntries(
+      LOCALES.map((locale) => [locale, pictures[`./${meta.slug}/share/${locale}.jpg`]]),
+    ),
     Cover: covers[`./${meta.slug}/Cover.tsx`]!,
     Body: lazy(bodies[`./${meta.slug}/Post.tsx`]!),
   }))

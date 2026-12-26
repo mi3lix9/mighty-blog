@@ -6,12 +6,18 @@ export const isLocale = (value: string): value is Locale =>
 
 export const LANGUAGE: Record<
   Locale,
-  { name: string; short: string; dir: 'ltr' | 'rtl'; intl: string }
+  { name: string; short: string; dir: 'ltr' | 'rtl'; intl: string; og: string }
 > = {
-  en: { name: 'English', short: 'EN', dir: 'ltr', intl: 'en' },
+  en: { name: 'English', short: 'EN', dir: 'ltr', intl: 'en', og: 'en_US' },
   // Western digits, so numbers match the ones inside terminals and charts.
-  ar: { name: 'العربية', short: 'ع', dir: 'rtl', intl: 'ar-u-nu-latn-ca-gregory' },
-  ja: { name: '日本語', short: '日', dir: 'ltr', intl: 'ja' },
+  ar: {
+    name: 'العربية',
+    short: 'ع',
+    dir: 'rtl',
+    intl: 'ar-u-nu-latn-ca-gregory',
+    og: 'ar_SA',
+  },
+  ja: { name: '日本語', short: '日', dir: 'ltr', intl: 'ja', og: 'ja_JP' },
 }
 
 export const formatNumber = (n: number, locale: Locale) =>

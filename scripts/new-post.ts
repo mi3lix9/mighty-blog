@@ -27,6 +27,11 @@ export default {
     ar: { title: 'العنوان', summary: 'جملة واحدة.' },
     ja: { title: 'タイトル', summary: '一文で。' },
   },
+  search: {
+    en: { title: 'Title people search for', description: 'What the post covers, in about 150 characters.' },
+    ar: { title: 'عنوان يبحث عنه الناس', description: 'ما تتناوله التدوينة في نحو 150 حرفًا.' },
+    ja: { title: '検索される言葉を使ったタイトル', description: '記事の内容を80文字ほどで。' },
+  },
 } satisfies PostMeta
 `,
   'Cover.tsx': `/** The live cover on the home page. */
@@ -111,4 +116,4 @@ export default {
 
 mkdirSync(join(folder, 'copy'), { recursive: true })
 for (const [name, content] of Object.entries(files)) writeFileSync(join(folder, name), content)
-console.log(`Made src/posts/${slug}. Run "bun dev" and open /en/${slug}`)
+console.log(`Made src/posts/${slug}. Run "bun dev" and open /en/${slug}/`)

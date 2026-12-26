@@ -1,9 +1,12 @@
 import { describe, expect, test } from 'bun:test'
+import { existsSync } from 'node:fs'
+import { LOCALES } from '../src/i18n'
 import { storyPosition } from '../src/kit/story-position'
 import { CHECKS, DISKS, MEMORY, SNAPSHOTS, STAGE_IDS, STEP_IDS, VMS } from '../src/posts/homelab/data'
 import ar from '../src/posts/homelab/copy/ar'
 import en from '../src/posts/homelab/copy/en'
 import ja from '../src/posts/homelab/copy/ja'
+import meta from '../src/posts/homelab/meta'
 import { CABLES, type CableId, FRAMES } from '../src/posts/homelab/story/keyframes'
 
 describe('storyPosition', () => {
@@ -62,4 +65,15 @@ describe('translations', () => {
     expect(Object.keys(en.checks.each)).toEqual(CHECKS.map(({ id }) => id))
     expect(Object.keys(en.snapshots.kinds)).toEqual(SNAPSHOTS.map(({ kind }) => kind))
   })
+})
+
+describe('search and sharing', () => {
+  for (const locale of LOCALES)
+    test(`${locale} fits in a search result and has share pictures`, () => {
+      const { title, description } = meta.search[locale]
+      expect(title.length).toBeLessThanOrEqual(60)
+      expect(description.length).toBeLessThanOrEqual(160)
+      for (const folder of ['', 'posts/homelab/'])
+        expect(existsSync(`${import.meta.dir}/../src/${folder}share/${locale}.jpg`)).toBe(true)
+    })
 })

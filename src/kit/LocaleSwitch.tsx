@@ -18,9 +18,9 @@ export function LocaleSwitch({ className }: { className?: string }) {
           children: LANGUAGE[locale].short,
         }
         return slug ? (
-          <Link key={locale} to="/$locale/$slug" params={{ locale, slug }} {...shared} />
+          <Link key={locale} to="/$locale/$slug/" params={{ locale, slug }} {...shared} />
         ) : (
-          <Link key={locale} to="/$locale" params={{ locale }} {...shared} />
+          <Link key={locale} to="/$locale/" params={{ locale }} {...shared} />
         )
       })}
     </nav>

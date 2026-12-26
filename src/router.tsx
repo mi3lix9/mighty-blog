@@ -5,6 +5,8 @@ export function getRouter() {
   return createRouter({
     routeTree,
     scrollRestoration: true,
+    // Static hosts serve /en/index.html at /en/, so links and canonical addresses say the same.
+    trailingSlash: 'always',
     defaultPreload: 'intent',
     defaultNotFoundComponent: NotFound,
   })

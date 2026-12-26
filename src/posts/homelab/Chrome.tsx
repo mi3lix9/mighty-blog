@@ -136,16 +136,16 @@ function Menu({
       onClick={(event) => event.target === event.currentTarget && onClose()}
     >
       <div className="menu-body">
-        <Link to="/$locale" params={{ locale }}>
+        <Link to="/$locale/" params={{ locale }}>
           {SITE[locale].home}
         </Link>
-        <h2>{copy.chrome.goTo}</h2>
+        <p>{copy.chrome.goTo}</p>
         {SECTIONS.map((id) => (
           <a key={id} href={`#${id}`} onClick={onClose}>
             {copy[id].nav}
           </a>
         ))}
-        <h2>{copy.chrome.theme}</h2>
+        <p>{copy.chrome.theme}</p>
         {THEME_NAMES.map((name) => (
           <button key={name} type="button" aria-pressed={name === theme} onClick={() => onTheme(name)}>
             <bdi>{name}</bdi>
