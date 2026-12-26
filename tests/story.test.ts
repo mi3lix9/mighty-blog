@@ -1,8 +1,17 @@
 import { describe, expect, test } from 'bun:test'
 import { existsSync } from 'node:fs'
 import { LOCALES } from '../src/i18n'
+import { vatInside } from '../src/work/projects/pricing-kit'
 import { storyPosition } from '../src/kit/story-position'
-import { CHECKS, DISKS, MEMORY, SNAPSHOTS, STAGE_IDS, STEP_IDS, VMS } from '../src/posts/homelab/data'
+import {
+  CHECKS,
+  DISKS,
+  MEMORY,
+  SNAPSHOTS,
+  STAGE_IDS,
+  STEP_IDS,
+  VMS,
+} from '../src/posts/homelab/data'
 import ar from '../src/posts/homelab/copy/ar'
 import en from '../src/posts/homelab/copy/en'
 import ja from '../src/posts/homelab/copy/ja'
@@ -76,4 +85,12 @@ describe('search and sharing', () => {
       for (const folder of ['', 'posts/homelab/'])
         expect(existsSync(`${import.meta.dir}/../src/${folder}share/${locale}.jpg`)).toBe(true)
     })
+})
+
+describe('home page', () => {
+  test('VAT inside a price is a whole number of halalas', () => {
+    expect(vatInside(11500)).toBe(1500)
+    expect(vatInside(8500)).toBe(1109)
+    expect(vatInside(0)).toBe(0)
+  })
 })

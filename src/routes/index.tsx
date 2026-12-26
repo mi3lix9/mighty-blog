@@ -26,7 +26,7 @@ function Picker() {
     <main className="picker">
       {LOCALES.map((locale) => (
         <Link key={locale} to="/$locale/" params={{ locale }} lang={locale} dir={LANGUAGE[locale].dir}>
-          <strong>{SITE[locale].blog}</strong>
+          <strong>{SITE[locale].name}</strong>
           {LANGUAGE[locale].name}
         </Link>
       ))}

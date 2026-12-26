@@ -2,7 +2,7 @@
 
 # Mighty Blog
 
-A blog where posts are built, not written. Each post is its own small world of 3D, charts, tables and motion, in English, Arabic and Japanese.
+My portfolio and blog, in English, Arabic and Japanese. Everything I made is one list, and each piece plays on its own full screen instead of showing a screenshot. Posts are built, not written: each one is its own small world of 3D, charts and motion.
 
 **First post:** [One server. One system.](src/posts/homelab) How [my homelab](https://github.com/mi3lix9/meteor-homelab) went from a stack of virtual machines to a single NixOS server.
 
@@ -43,13 +43,19 @@ This makes a small working post. A post is a folder in `src/posts`, and adding t
 
 | File | What it holds |
 |---|---|
-| `meta.ts` | Title, date, and the colours of its band on the home page |
-| `Cover.tsx` | A live cover, instead of a photo |
+| `meta.ts` | Title, date, and its colour on the home page |
+| `Cover.tsx` | What plays on the home page, instead of a photo |
 | `Post.tsx` | The post. It can look and behave however it likes |
 | `post.css` | Its styles |
 | `copy/en.ts`, `ar.ts`, `ja.ts` | Its words. All three share one type, so a missing translation is a type error |
 
 `meta.ts` also has a `search` title and description. Write them in the words people search for. When the post is ready, run `bun share-images` next to `bun dev` to make its share pictures.
+
+## Add a project
+
+Add one file to `src/work/projects`. It holds the project's colour, link, words in three languages, and a small demo. The demo gets `active`, which is true while it fills the screen. `useSequence` plays it step by step.
+
+`pin` puts a project first. Everything else is sorted by date.
 
 ## Shared pieces
 

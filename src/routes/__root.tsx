@@ -1,7 +1,7 @@
 import { createRootRoute, HeadContent, Scripts, useParams } from '@tanstack/react-router'
 import type { ReactNode } from 'react'
 import baseFonts from '#/fonts/base.css?url'
-import { isLocale, LANGUAGE } from '#/i18n'
+import { isLocale, LANGUAGE, SITE } from '#/i18n'
 import styles from '#/styles.css?url'
 
 export const Route = createRootRoute({
@@ -9,7 +9,7 @@ export const Route = createRootRoute({
     meta: [
       { charSet: 'utf-8' },
       { name: 'viewport', content: 'width=device-width, initial-scale=1, viewport-fit=cover' },
-      { title: 'Mighty Blog' },
+      { title: SITE.en.name },
     ],
     links: [
       { rel: 'icon', href: '/icon.svg', type: 'image/svg+xml' },

@@ -1,9 +1,16 @@
 import { LANGUAGE, LOCALES, type Locale, SITE } from '#/i18n'
 
-/** Where the blog lives, like https://example.com. Links for search engines must be absolute. */
+/** Where the site lives, like https://example.com. Links for search engines must be absolute. */
 const ORIGIN = import.meta.env.VITE_SITE_URL?.replace(/\/+$/, '')
 
-const AUTHOR = { '@type': 'Person', name: 'mi3lix9', url: 'https://github.com/mi3lix9' }
+const GITHUB = 'https://github.com/mi3lix9'
+const AUTHOR = {
+  '@type': 'Person',
+  name: SITE.en.name,
+  alternateName: [SITE.ar.name, 'mi3lix9'],
+  url: ORIGIN ? `${ORIGIN}/` : GITHUB,
+  sameAs: [GITHUB],
+}
 
 const pathOf = (locale: Locale, slug?: string) => (slug ? `/${locale}/${slug}/` : `/${locale}/`)
 
@@ -23,19 +30,20 @@ function languageLinks(slug?: string) {
 const website = (locale: Locale) => ({
   '@context': 'https://schema.org',
   '@type': 'WebSite',
-  name: SITE[locale].blog,
-  alternateName: SITE.en.blog,
-  description: SITE[locale].tagline,
+  name: SITE[locale].name,
+  description: SITE[locale].intro,
   inLanguage: locale,
   url: ORIGIN && `${ORIGIN}/`,
   author: AUTHOR,
 })
 
+export const homeTitle = (locale: Locale) => `${SITE[locale].name} · ${SITE[locale].role}`
+
 /** Head tags of `/`, the language picker. */
 export const pickerHead = () => ({
   meta: [
-    { title: SITE.en.blog },
-    { name: 'description', content: SITE.en.tagline },
+    { title: homeTitle('en') },
+    { name: 'description', content: SITE.en.intro },
     { 'script:ld+json': website('en') },
   ],
   links: [...(ORIGIN ? [{ rel: 'canonical', href: `${ORIGIN}/` }] : []), ...languageLinks()],
@@ -58,7 +66,7 @@ export function pageHead({
   themeColor: string
   post?: { slug: string; date: string }
 }) {
-  const site = SITE[locale].blog
+  const site = SITE[locale].name
   const url = ORIGIN && ORIGIN + pathOf(locale, post?.slug)
   const picture = ORIGIN && image && ORIGIN + image
   const property = (name: string, content: string) => ({ property: name, content })

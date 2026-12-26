@@ -23,20 +23,28 @@ const context = await browser.newContext({
 for (const locale of ['en', 'ar', 'ja']) {
   const page = await context.newPage()
   await page.goto(`${site}/${locale}/`, { waitUntil: 'networkidle' })
-  await page.addStyleTag({
-    content: `
-      .masthead-lang, .band-open { display: none }
-      .masthead { height: 630px; display: grid; align-content: center }
-      .band { height: 630px }`,
-  })
   const picture = (folder: string) => ({
     path: join(src, folder, 'share', `${locale}.jpg`),
     type: 'jpeg' as const,
     quality: 88,
   })
+  // The demos and the 3D model need a moment to settle on their last frame.
+  await page.waitForTimeout(1500)
   await page.screenshot(picture(''))
-  for (const slug of slugs)
-    await page.locator(`.band[href="/${locale}/${slug}/"]`).screenshot(picture(`posts/${slug}`))
+
+  // A post's picture is its own screen, without the list beside it.
+  await page.addStyleTag({
+    content: `
+      .home { display: block }
+      .side, .reel-body footer { display: none }
+      .reel-body { max-width: none }`,
+  })
+  for (const slug of slugs) {
+    const reel = page.locator(`#${slug}`)
+    await reel.scrollIntoViewIfNeeded()
+    await page.waitForTimeout(3000)
+    await reel.screenshot(picture(`posts/${slug}`))
+  }
   await page.close()
 }
 await context.close()

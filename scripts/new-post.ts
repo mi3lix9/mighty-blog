@@ -21,11 +21,11 @@ const files: Record<string, string> = {
 export default {
   slug: '${slug}',
   date: '${today}',
-  band: { background: '#0b3d3a', ink: '#eafff6', accent: '#ff8f6b' },
+  color: '#0b5a55',
   text: {
-    en: { title: 'Title', summary: 'One sentence.' },
-    ar: { title: 'العنوان', summary: 'جملة واحدة.' },
-    ja: { title: 'タイトル', summary: '一文で。' },
+    en: { title: 'Title', line: 'A few words', summary: 'One sentence.' },
+    ar: { title: 'العنوان', line: 'بضع كلمات', summary: 'جملة واحدة.' },
+    ja: { title: 'タイトル', line: '短い説明', summary: '一文で。' },
   },
   search: {
     en: { title: 'Title people search for', description: 'What the post covers, in about 150 characters.' },
@@ -34,12 +34,15 @@ export default {
   },
 } satisfies PostMeta
 `,
-  'Cover.tsx': `/** The live cover on the home page. */
-export default function Cover() {
+  'Cover.tsx': `import { motion } from 'motion/react'
+import type { DemoProps } from '../types'
+
+/** Plays on the home page. \`active\` is true while it fills the screen. */
+export default function Cover({ active }: DemoProps) {
   return (
-    <svg viewBox="0 0 200 140" aria-hidden="true">
-      <circle cx="100" cy="70" r="50" fill="#ff8f6b" />
-    </svg>
+    <motion.svg viewBox="0 0 100 100" width="260" animate={{ scale: active ? 1 : 0.5 }} aria-hidden="true">
+      <circle cx="50" cy="50" r="45" fill="#ffb59c" />
+    </motion.svg>
   )
 }
 `,

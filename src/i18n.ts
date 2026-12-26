@@ -29,32 +29,48 @@ export const formatDate = (iso: string, locale: Locale) =>
     timeZone: 'UTC',
   }).format(new Date(iso))
 
-/** Words of the blog itself. A post keeps its own words in its own folder. */
+/** Words of the site itself. Posts and projects keep theirs in their own files. */
 const en = {
-  blog: 'Mighty Blog',
-  tagline: 'Things I built, taken apart so you can see how they work.',
+  name: 'Ali Alshaikh',
+  intro: 'I build software in Saudi Arabia: checkouts, tax, AI agents, and the server they run on.',
+  /** For search results, after the name. */
+  role: 'Software for checkouts, tax and AI agents',
   language: 'Language',
-  open: 'Explore it',
-  home: 'All posts',
-  source: 'Source code',
+  filter: 'Show',
+  filters: { all: 'All', library: 'Libraries', app: 'Apps', writing: 'Writing' },
+  project: 'View project',
+  read: 'Read the story',
+  next: 'Next',
+  simulated: 'Simulation',
+  home: 'All work',
 }
 
 export const SITE: Record<Locale, typeof en> = {
   en,
   ar: {
-    blog: 'مدوّنة مايتي',
-    tagline: 'أشياء بنيتُها، أفكّكها أمامك لترى كيف تعمل.',
+    name: 'علي الشيخ',
+    intro: 'أبني برمجيات في السعودية: الدفع، والضريبة، ووكلاء الذكاء الاصطناعي، والخادم الذي يشغّلها.',
+    role: 'برمجيات للدفع والضريبة ووكلاء الذكاء الاصطناعي',
     language: 'اللغة',
-    open: 'استكشفها',
-    home: 'كل التدوينات',
-    source: 'الشيفرة المصدرية',
+    filter: 'اعرض',
+    filters: { all: 'الكل', library: 'مكتبات', app: 'تطبيقات', writing: 'كتابات' },
+    project: 'شاهد المشروع',
+    read: 'اقرأ القصة',
+    next: 'التالي',
+    simulated: 'محاكاة',
+    home: 'كل الأعمال',
   },
   ja: {
-    blog: 'マイティブログ',
-    tagline: '作ったものを分解して、仕組みが見えるようにしています。',
+    name: 'Ali Alshaikh',
+    intro: 'サウジアラビアでソフトウェアを作っています。決済、税、AIエージェント、そしてそれを動かすサーバーまで。',
+    role: '決済・税・AIエージェントのソフトウェア',
     language: '言語',
-    open: '見てみる',
-    home: '記事一覧',
-    source: 'ソースコード',
+    filter: '表示',
+    filters: { all: 'すべて', library: 'ライブラリ', app: 'アプリ', writing: '記事' },
+    project: 'プロジェクトを見る',
+    read: '記事を読む',
+    next: '次へ',
+    simulated: 'デモ',
+    home: '作品一覧',
   },
 }

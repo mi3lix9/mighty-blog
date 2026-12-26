@@ -1,8 +1,7 @@
 import { Canvas, useFrame, useThree } from '@react-three/fiber'
-import { useInView, useReducedMotion } from 'motion/react'
+import { type MotionValue, useInView, useReducedMotion } from 'motion/react'
 import { type PointerEvent, type ReactNode, useEffect, useMemo, useRef, useState } from 'react'
 import { GridHelper, LineBasicMaterial, type OrthographicCamera } from 'three'
-import { useStory } from '#/kit/ScrollStory'
 import type { Palette } from '../themes'
 import { animate } from './animate'
 import type { PartId } from './keyframes'
@@ -22,12 +21,14 @@ interface Turn {
   y: number
 }
 
-/** The server in 3D. It follows the story around it, and can be turned by hand. */
+/** The server in 3D. `progress` is the step of the story it shows. It can be turned by hand. */
 export default function ServerModel({
+  progress,
   palette,
   labels,
   alt,
 }: {
+  progress: MotionValue<number>
   palette: Palette
   labels: ModelLabel[]
   alt: string
@@ -55,7 +56,7 @@ export default function ServerModel({
           <Hardware />
           <Software />
           <Cables />
-          <Director rig={rig} palette={palette} turn={turn} />
+          <Director rig={rig} progress={progress} palette={palette} turn={turn} />
         </RigContext>
       </Canvas>
       <div aria-hidden="true">
@@ -124,14 +125,15 @@ function Floor({ palette }: { palette: Palette }) {
 
 function Director({
   rig,
+  progress,
   palette,
   turn,
 }: {
   rig: Rig
+  progress: MotionValue<number>
   palette: Palette
   turn: { current: Turn }
 }) {
-  const { progress } = useStory()
   const calm = useReducedMotion() ?? false
   const camera = useThree((state) => state.camera) as OrthographicCamera
   const now = useRef({ progress: progress.get(), time: 0, turn: { x: 0, y: 0 }, calm })

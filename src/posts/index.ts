@@ -1,11 +1,11 @@
 import { type ComponentType, type LazyExoticComponent, lazy } from 'react'
 import { LOCALES, type Locale } from '#/i18n'
-import type { PostComponent, PostMeta } from './types'
+import type { DemoProps, PostComponent, PostMeta } from './types'
 
 /**
  * A post is a folder:
- *   meta.ts            title, date and band colours
- *   Cover.tsx          the live cover on the home page
+ *   meta.ts            title, date and colour
+ *   Cover.tsx          what plays on the home page
  *   Post.tsx           the post, free to look and behave as it likes
  *   post.css           its styles, linked in the page's head so it never shows unstyled
  *   copy/{en,ar,ja}.ts its words
@@ -13,7 +13,7 @@ import type { PostComponent, PostMeta } from './types'
  * Adding the folder is enough. Nothing else has to be registered.
  */
 const metas = import.meta.glob<PostMeta>('./*/meta.ts', { eager: true, import: 'default' })
-const covers = import.meta.glob<ComponentType>('./*/Cover.tsx', { eager: true, import: 'default' })
+const covers = import.meta.glob<ComponentType<DemoProps>>('./*/Cover.tsx', { eager: true, import: 'default' })
 const bodies = import.meta.glob<{ default: PostComponent }>('./*/Post.tsx')
 const styles = import.meta.glob<string>('./*/post.css', {
   eager: true,
@@ -31,7 +31,7 @@ export interface Post {
   meta: PostMeta
   styles: string
   shareImages: Partial<Record<Locale, string>>
-  Cover: ComponentType
+  Cover: ComponentType<DemoProps>
   Body: LazyExoticComponent<PostComponent>
 }
 

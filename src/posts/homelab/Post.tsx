@@ -1,8 +1,9 @@
 import { Link } from '@tanstack/react-router'
 import { type CSSProperties, lazy, Suspense, useEffect, useMemo, useState } from 'react'
 import { formatDate, SITE } from '#/i18n'
-import { ScrollStory, Step, StoryProvider } from '#/kit/ScrollStory'
+import { ScrollStory, Step, StoryProvider, useStory } from '#/kit/ScrollStory'
 import { readStored, store } from '#/kit/storage'
+import { useWebGL } from '#/kit/webgl'
 import type { PostProps } from '../types'
 import { Chrome } from './Chrome'
 import type { Copy } from './copy/types'
@@ -104,10 +105,8 @@ function StageCard({
 
 /** The 3D model only exists in the browser, and only where WebGL does. The story reads fine without it. */
 function Stage({ copy, theme }: { copy: Copy; theme: ThemeName }) {
-  const [canDraw, setCanDraw] = useState(false)
-  useEffect(() => {
-    setCanDraw(document.createElement('canvas').getContext('webgl2') !== null)
-  }, [])
+  const { progress } = useStory()
+  const canDraw = useWebGL()
 
   const labels = useMemo(
     () =>
@@ -126,7 +125,7 @@ function Stage({ copy, theme }: { copy: Copy; theme: ThemeName }) {
   if (!canDraw) return null
   return (
     <Suspense>
-      <ServerModel palette={THEMES[theme]} labels={labels} alt={copy.chrome.model} />
+      <ServerModel progress={progress} palette={THEMES[theme]} labels={labels} alt={copy.chrome.model} />
     </Suspense>
   )
 }

@@ -16,7 +16,7 @@ function NotFound() {
   return (
     <main className="lost">
       <h1>404</h1>
-      <a href="/">Mighty Blog</a>
+      <a href="/">Ali Alshaikh</a>
     </main>
   )
 }
