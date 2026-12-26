@@ -82,7 +82,7 @@ export function StoryProvider({ count, children }: { count: number; children: Re
   return <StoryContext value={story}>{children}</StoryContext>
 }
 
-/** A stage that stays in view while the steps scroll over it (or under it, on phones). */
+/** Two sides: the steps scroll on one while the stage stays on the other (on top, on phones). */
 export function ScrollStory({ stage, children }: { stage: ReactNode; children: ReactNode }) {
   const { root } = useStory()
   return (

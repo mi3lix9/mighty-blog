@@ -30,7 +30,10 @@ export function Prompt({ children }: { children: string }) {
   )
 }
 
-/** A tiled terminal window. The one being read gets the bright border. */
+/**
+ * A tiled terminal window with two sides: words on one, the thing they explain (`children`) on the
+ * other. `notes` go under the words. The window being read gets the bright border.
+ */
 export function Window({
   id,
   file,
@@ -38,6 +41,7 @@ export function Window({
   command,
   title,
   body,
+  notes,
   children,
 }: {
   id: string
@@ -46,6 +50,7 @@ export function Window({
   command?: string
   title: string
   body?: string
+  notes?: ReactNode
   children: ReactNode
 }) {
   const ref = useRef<HTMLElement>(null)
@@ -58,16 +63,19 @@ export function Window({
           <span>{aside}</span>
         </header>
         <div className="window-content">
-          {command && <Prompt>{command}</Prompt>}
-          <h2>
-            <Rich>{title}</Rich>
-          </h2>
-          {body && (
-            <p className="lead">
-              <Rich>{body}</Rich>
-            </p>
-          )}
-          {children}
+          <div className="words">
+            {command && <Prompt>{command}</Prompt>}
+            <h2>
+              <Rich>{title}</Rich>
+            </h2>
+            {body && (
+              <p>
+                <Rich>{body}</Rich>
+              </p>
+            )}
+            {notes}
+          </div>
+          <div className="graph">{children}</div>
         </div>
       </div>
     </section>

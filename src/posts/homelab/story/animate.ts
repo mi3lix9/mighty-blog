@@ -51,8 +51,6 @@ export interface View {
   width: number
   height: number
   wide: boolean
-  /** 1 when text sits on the left of the model, -1 when it sits on the right. */
-  side: 1 | -1
 }
 
 export function animate(rig: Rig, camera: OrthographicCamera, now: Moment, view: View) {
@@ -250,7 +248,7 @@ const point = new Vector3()
 const RAD = Math.PI / 180
 
 function aim(camera: OrthographicCamera, { from, to, t }: Between, now: Moment, view: View) {
-  const { width, height, wide, side } = view
+  const { width, height, wide } = view
   const [zoom, azimuth, elevation, x, y, z] = from.camera.map((v, i) =>
     lerp(v, to.camera[i]!, t),
   ) as [number, number, number, number, number, number]
@@ -263,17 +261,12 @@ function aim(camera: OrthographicCamera, { from, to, t }: Between, now: Moment, 
   )
   camera.lookAt(x, y, z)
 
-  const fit = Math.min((wide ? width * 0.66 : width * 0.98) / 20, height / (wide ? 12.5 : 10.5))
-  const unit = fit * (wide ? zoom : Math.min(zoom, 0.94))
+  const fit = Math.min((width * 0.98) / 20, height / (wide ? 12.5 : 10.5))
+  const unit = fit * Math.min(zoom, 0.94)
   camera.left = -width / 2 / unit
   camera.right = width / 2 / unit
   camera.top = height / 2 / unit
   camera.bottom = -height / 2 / unit
-  // On wide screens the model makes room for the text, except in the opening scene.
-  const opening = wide ? clamp(1 - now.progress) : 0
-  const aside = wide ? lerp(Math.min(width, 1500) * 0.17 * side, 0, opening) : 0
-  const down = wide ? lerp(14, height * 0.2, opening) : 0
-  camera.setViewOffset(width, height, -aside, -down, width, height)
   camera.updateProjectionMatrix()
   camera.updateMatrixWorld(true)
 }

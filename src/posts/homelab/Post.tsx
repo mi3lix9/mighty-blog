@@ -1,6 +1,6 @@
 import { Link } from '@tanstack/react-router'
 import { type CSSProperties, lazy, Suspense, useEffect, useMemo, useState } from 'react'
-import { formatDate, LANGUAGE, type Locale, SITE } from '#/i18n'
+import { formatDate, SITE } from '#/i18n'
 import { ScrollStory, Step, StoryProvider } from '#/kit/ScrollStory'
 import { readStored, store } from '#/kit/storage'
 import type { PostProps } from '../types'
@@ -36,7 +36,7 @@ export default function Homelab({ copy, locale }: PostProps<Copy>) {
     <div className="homelab" style={vars}>
       <StoryProvider count={STEP_IDS.length}>
         <Chrome copy={copy} locale={locale} theme={theme} onTheme={chooseTheme} />
-        <ScrollStory stage={<Stage copy={copy} locale={locale} theme={theme} />}>
+        <ScrollStory stage={<Stage copy={copy} theme={theme} />}>
           <Step index={0} className="hero">
             <div>
               <h1>{copy.hero.title}</h1>
@@ -103,7 +103,7 @@ function StageCard({
 }
 
 /** The 3D model only exists in the browser, and only where WebGL does. The story reads fine without it. */
-function Stage({ copy, locale, theme }: { copy: Copy; locale: Locale; theme: ThemeName }) {
+function Stage({ copy, theme }: { copy: Copy; theme: ThemeName }) {
   const [canDraw, setCanDraw] = useState(false)
   useEffect(() => {
     setCanDraw(document.createElement('canvas').getContext('webgl2') !== null)
@@ -126,7 +126,7 @@ function Stage({ copy, locale, theme }: { copy: Copy; locale: Locale; theme: The
   if (!canDraw) return null
   return (
     <Suspense>
-      <ServerModel palette={THEMES[theme]} labels={labels} rtl={LANGUAGE[locale].dir === 'rtl'} alt={copy.chrome.model} />
+      <ServerModel palette={THEMES[theme]} labels={labels} alt={copy.chrome.model} />
     </Suspense>
   )
 }

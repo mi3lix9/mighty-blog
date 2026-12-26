@@ -43,25 +43,45 @@ export function VmChart({ copy, locale }: { copy: Copy; locale: Locale }) {
         }),
       ],
       scales: {
-        x: { scale: () => scaleBand<string>().domain(stages).padding(0.18), reverse: rtl, axis: { tickLabels: TICKS } },
+        x: {
+          scale: () => scaleBand<string>().domain(stages).padding(0.18),
+          reverse: rtl,
+          axis: { tickLabels: TICKS },
+        },
         y: {
           scale: () => scaleLinear().domain([0, 4]),
           grid: true,
           side: rtl ? 'right' : 'left',
-          axis: { label: { text: copy.vms.axis, fontSize: 13 }, tickLabels: TICKS, ticks: { count: 4, format: (n: number) => n.toFixed(0) } },
+          axis: {
+            label: { text: copy.vms.axis, fontSize: 13 },
+            tickLabels: TICKS,
+            ticks: { count: 4, format: (n: number) => n.toFixed(0) },
+          },
         },
       },
       tooltip: { use: tooltip, format: ({ datum }) => `${datum.stage}: ${datum.vm}` },
-      renderer: motion({ initial: 'always', transition: { type: 'spring', stiffness: 120, damping: 18, mass: 1 } }),
+      renderer: motion({
+        initial: 'always',
+        transition: { type: 'spring', stiffness: 120, damping: 18, mass: 1 },
+      }),
     })
   }, [copy, rtl])
 
   return (
-    <Window id="vms" file="qm: history" aside="6 stages" command="qm list" title={copy.vms.title} body={copy.vms.body}>
+    <Window
+      id="vms"
+      file="qm: history"
+      aside="6 stages"
+      command="qm list"
+      title={copy.vms.title}
+      body={copy.vms.body}
+      notes={
+        <Legend items={ORDER.map((vm) => ({ label: SYSTEM_NAMES[vm], colour: `var(--${vm})` }))} />
+      }
+    >
       <div className="chart">
         <Chart definition={chart} height={300} initialWidth={1100} ariaLabel={copy.vms.chart} />
       </div>
-      <Legend items={ORDER.map((vm) => ({ label: SYSTEM_NAMES[vm], colour: `var(--${vm})` }))} />
     </Window>
   )
 }

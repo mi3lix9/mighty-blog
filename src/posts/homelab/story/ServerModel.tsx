@@ -26,12 +26,10 @@ interface Turn {
 export default function ServerModel({
   palette,
   labels,
-  rtl,
   alt,
 }: {
   palette: Palette
   labels: ModelLabel[]
-  rtl: boolean
   alt: string
 }) {
   const [rig] = useState(() => new Rig())
@@ -57,13 +55,13 @@ export default function ServerModel({
           <Hardware />
           <Software />
           <Cables />
-          <Director rig={rig} palette={palette} turn={turn} side={rtl ? -1 : 1} />
+          <Director rig={rig} palette={palette} turn={turn} />
         </RigContext>
       </Canvas>
       <div aria-hidden="true">
         {labels.map(({ id, name, notes }) => (
           <Label key={id} attach={(element) => rig.labels.set(id, element)}>
-            {name}
+            <bdi dir="ltr">{name}</bdi>
             {notes.map(({ step, note }) => (
               <small key={step} data-label={step} hidden>
                 {note}
@@ -128,12 +126,10 @@ function Director({
   rig,
   palette,
   turn,
-  side,
 }: {
   rig: Rig
   palette: Palette
   turn: { current: Turn }
-  side: 1 | -1
 }) {
   const { progress } = useStory()
   const calm = useReducedMotion() ?? false
@@ -157,7 +153,6 @@ function Director({
       width: size.width,
       height: size.height,
       wide: innerWidth > 820,
-      side,
     })
   })
   return null

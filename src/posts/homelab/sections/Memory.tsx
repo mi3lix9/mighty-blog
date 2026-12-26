@@ -26,23 +26,46 @@ export function Memory({ copy, locale }: { copy: Copy; locale: Locale }) {
   const held = MEMORY.filter((row) => row[moment] > 0)
 
   return (
-    <Window id="memory" file="btop: memory" aside="128 GB" command="btop" title={memory.title} body={memory.body}>
-      <div className="controls">
-        <Choice
-          label={memory.view}
-          value={view}
-          onChange={setView}
-          options={VIEWS.map((value) => ({ value, label: memory.views[value] }))}
-        />
-        {view === 'sticks' && (
-          <Choice
-            label={memory.when}
-            value={moment}
-            onChange={setMoment}
-            options={MOMENTS.map((value) => ({ value, label: memory.moment[value] }))}
-          />
-        )}
-      </div>
+    <Window
+      id="memory"
+      file="btop: memory"
+      aside="128 GB"
+      command="btop"
+      title={memory.title}
+      body={memory.body}
+      notes={
+        <>
+          <dl className="facts">
+            {memory.facts.map((fact) => (
+              <div key={fact.label}>
+                <dt>{fact.label}</dt>
+                <dd>
+                  <span>{fact.from}</span>{' '}
+                  <i aria-hidden="true">{LANGUAGE[locale].dir === 'rtl' ? '←' : '→'}</i>{' '}
+                  <bdi>{fact.to}</bdi>
+                </dd>
+              </div>
+            ))}
+          </dl>
+          <div className="controls">
+            <Choice
+              label={memory.view}
+              value={view}
+              onChange={setView}
+              options={VIEWS.map((value) => ({ value, label: memory.views[value] }))}
+            />
+            {view === 'sticks' && (
+              <Choice
+                label={memory.when}
+                value={moment}
+                onChange={setMoment}
+                options={MOMENTS.map((value) => ({ value, label: memory.moment[value] }))}
+              />
+            )}
+          </div>
+        </>
+      }
+    >
       <div className="memory-view" ref={stage}>
         {view === 'sticks' && (
           <>
@@ -59,17 +82,6 @@ export function Memory({ copy, locale }: { copy: Copy; locale: Locale }) {
         {view === 'chart' && <MemoryChart copy={memory} rtl={LANGUAGE[locale].dir === 'rtl'} />}
         {view === 'table' && <MemoryTable copy={memory} />}
       </div>
-      <dl className="facts">
-        {memory.facts.map((fact) => (
-          <div key={fact.label}>
-            <dt>{fact.label}</dt>
-            <dd>
-              <span>{fact.from}</span> <i aria-hidden="true">{LANGUAGE[locale].dir === 'rtl' ? '←' : '→'}</i>{' '}
-              <bdi>{fact.to}</bdi>
-            </dd>
-          </div>
-        ))}
-      </dl>
     </Window>
   )
 }
@@ -103,7 +115,10 @@ function Sticks({ moment }: { moment: Moment }) {
             <i
               key={cell}
               style={
-                { background: colour, '--delay': `${(stick * GB_PER_STICK + cell) * 6}ms` } as CSSProperties
+                {
+                  background: colour,
+                  '--delay': `${(stick * GB_PER_STICK + cell) * 6}ms`,
+                } as CSSProperties
               }
             />
           ))}
@@ -144,23 +159,41 @@ function MemoryChart({ copy, rtl }: { copy: Copy['memory']; rtl: boolean }) {
           scale: () => scaleLinear().domain([0, 128]),
           grid: true,
           reverse: rtl,
-          axis: { label: { text: 'GB', fontSize: 13 }, tickLabels: TICKS, ticks: { values: [0, 32, 64, 96, 128] } },
+          axis: {
+            label: { text: 'GB', fontSize: 13 },
+            tickLabels: TICKS,
+            ticks: { values: [0, 32, 64, 96, 128] },
+          },
         },
         y: {
-          scale: () => scaleBand<string>().domain(MOMENTS.map((m) => copy.moment[m])).padding(0.2),
+          scale: () =>
+            scaleBand<string>()
+              .domain(MOMENTS.map((m) => copy.moment[m]))
+              .padding(0.2),
           side: rtl ? 'right' : 'left',
           axis: { tickLabels: TICKS },
         },
       },
-      tooltip: { use: tooltip, format: ({ datum }) => `${datum.holder}: \u2066${datum.gb} GB\u2069` },
+      tooltip: {
+        use: tooltip,
+        format: ({ datum }) => `${datum.holder}: \u2066${datum.gb} GB\u2069`,
+      },
     })
   }, [copy, rtl])
   return (
     <>
       <div className="chart">
-        <Chart definition={chart} height={250} initialWidth={1100} ariaLabel={copy.title} ariaDescription={copy.body} />
+        <Chart
+          definition={chart}
+          height={250}
+          initialWidth={1100}
+          ariaLabel={copy.title}
+          ariaDescription={copy.body}
+        />
       </div>
-      <Legend items={MEMORY.map((row) => ({ label: copy.names[row.id], colour: MEMORY_COLOUR[row.id] }))} />
+      <Legend
+        items={MEMORY.map((row) => ({ label: copy.names[row.id], colour: MEMORY_COLOUR[row.id] }))}
+      />
     </>
   )
 }

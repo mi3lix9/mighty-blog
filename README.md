@@ -37,7 +37,7 @@ In `src/kit`:
 
 | Piece | Use it to |
 |---|---|
-| `ScrollStory` | Keep a stage in view while steps scroll past. `useStory().progress` drives any animation |
+| `ScrollStory` | Put text on one side and a stage that stays in view on the other. `useStory().progress` drives any animation |
 | `DataTable` | Show sortable data, and let a row control something else on the page |
 | `Choice` | Switch between a few views of the same thing |
 | `CountUp` | Count to a number when it is first seen |

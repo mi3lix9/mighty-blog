@@ -214,20 +214,24 @@ kbd {
   overflow: hidden;
   z-index: 1;
 }
-/* The steps lie over the stage and let the pointer through to it. */
-.story-steps {
-  position: relative;
-  z-index: 2;
-  margin-top: -100svh;
-  pointer-events: none;
-}
 .story-step {
   min-height: 100svh;
   display: flex;
   align-items: center;
 }
-.story-step > * {
-  pointer-events: auto;
+/* Two sides: the text scrolls on one, the stage stays on the other. */
+@media (min-width: 821px) {
+  .story {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    align-items: start;
+  }
+  .story-stage {
+    grid-area: 1 / 2;
+  }
+  .story-steps {
+    grid-area: 1 / 1;
+  }
 }
 @media (max-width: 820px) {
   .band {
@@ -238,10 +242,6 @@ kbd {
   }
   .story-stage {
     height: 42svh;
-  }
-  .story-steps {
-    margin-top: 0;
-    z-index: 0;
   }
   .story-step {
     min-height: 88svh;

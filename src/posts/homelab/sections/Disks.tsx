@@ -16,7 +16,12 @@ export function Disks({ copy }: { copy: Copy }) {
 
   const columns = useMemo<Columns<Disk>>(
     () => [
-      { id: 'disk', header: disks.disk, accessorKey: 'name', cell: ({ row }) => <bdi>{row.original.name}</bdi> },
+      {
+        id: 'disk',
+        header: disks.disk,
+        accessorKey: 'name',
+        cell: ({ row }) => <bdi>{row.original.name}</bdi>,
+      },
       { id: 'role', header: disks.role, accessorFn: (disk) => disks.each[disk.id].role },
       ...LAYERS.map((layer) => ({
         id: layer,
@@ -37,7 +42,35 @@ export function Disks({ copy }: { copy: Copy }) {
   )
 
   return (
-    <Window id="disks" file="zpool: status" aside="6 disks" command="zpool status" title={disks.title} body={disks.body}>
+    <Window
+      id="disks"
+      file="zpool: status"
+      aside="6 disks"
+      command="zpool status"
+      title={disks.title}
+      body={disks.body}
+      notes={
+        <div className="outcome" aria-live="polite">
+          <AnimatePresence mode="wait" initial={false}>
+            <motion.div
+              key={failed}
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.18 }}
+            >
+              <h3>{story.title}</h3>
+              <p>
+                <Rich>{story.body}</Rich>
+              </p>
+              <p>
+                <Rich>{story.note}</Rich>
+              </p>
+            </motion.div>
+          </AnimatePresence>
+        </div>
+      }
+    >
       <div className="rack">
         {DISKS.map(({ id, name }) => {
           const state = id === failed ? 'failed' : UNUSED.includes(id) ? 'idle' : 'online'
@@ -62,25 +95,6 @@ export function Disks({ copy }: { copy: Copy }) {
             </motion.button>
           )
         })}
-      </div>
-      <div className="outcome" aria-live="polite">
-        <AnimatePresence mode="wait" initial={false}>
-          <motion.div
-            key={failed}
-            initial={{ opacity: 0, y: 8 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.18 }}
-          >
-            <h3>{story.title}</h3>
-            <p>
-              <Rich>{story.body}</Rich>
-            </p>
-            <p>
-              <Rich>{story.note}</Rich>
-            </p>
-          </motion.div>
-        </AnimatePresence>
       </div>
       <DataTable
         caption={disks.table}

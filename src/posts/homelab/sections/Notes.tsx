@@ -7,12 +7,20 @@ import { Rich, Window } from '../ui'
 
 export function Settings({ copy }: { copy: Copy }) {
   return (
-    <Window id="settings" file="nvim: configuration.nix" aside="excerpt" command="nvim configuration.nix" title={copy.settings.title}>
+    <Window
+      id="settings"
+      file="nvim: configuration.nix"
+      aside="excerpt"
+      command="nvim configuration.nix"
+      title={copy.settings.title}
+    >
       <ol className="settings">
         {SETTINGS.map(({ id, code }) => (
           <li key={id}>
             <code dir="ltr">
-              {code.split(/("[^"]*"|\btrue\b)/).map((piece, i) => (i % 2 ? <em key={i}>{piece}</em> : piece))}
+              {code
+                .split(/("[^"]*"|\btrue\b)/)
+                .map((piece, i) => (i % 2 ? <em key={i}>{piece}</em> : piece))}
             </code>
             <p>
               <Rich>{copy.settings.each[id]}</Rich>
@@ -27,7 +35,14 @@ export function Settings({ copy }: { copy: Copy }) {
 export function Checks({ copy, locale }: { copy: Copy; locale: Locale }) {
   const format = useCallback((n: number) => formatNumber(n, locale), [locale])
   return (
-    <Window id="checks" file="diff: old and new" aside="0 differences" command="diff --brief old new" title={copy.checks.title} body={copy.checks.body}>
+    <Window
+      id="checks"
+      file="diff: old and new"
+      aside="0 differences"
+      command="diff --brief old new"
+      title={copy.checks.title}
+      body={copy.checks.body}
+    >
       <ul className="checks">
         {CHECKS.map(({ id, value, unit }) => (
           <li key={id}>

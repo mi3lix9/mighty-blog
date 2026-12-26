@@ -28,8 +28,8 @@ export function Snapshots({ copy, locale }: { copy: Copy; locale: Locale }) {
       command="zfs list -t snapshot"
       title={snapshots.title}
       body={snapshots.body}
+      notes={<output className="snapshot-result">{result}</output>}
     >
-      <output className="snapshot-result">{result}</output>
       <div className="snapshots">
         <div className="snapshot-lines" aria-hidden="true">
           {STOPS.map(({ kind, ago }, i) => (
