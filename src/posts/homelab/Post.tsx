@@ -66,7 +66,9 @@ export default function Homelab({ copy, locale }: PostProps<Copy>) {
           {SITE[locale].home}
         </Link>
         <a href={meta.repo}>{copy.repo}</a>
-        <time dateTime={meta.date}>{formatDate(meta.date, locale)}</time>
+        <time dateTime={meta.date} dir="ltr">
+          {formatDate(meta.date)}
+        </time>
       </footer>
     </div>
   )

@@ -4,9 +4,12 @@ import { useWebGL } from '#/kit/webgl'
 import type { DemoProps } from '../types'
 import CoverDrawing from './CoverDrawing'
 import { STEP_IDS } from './data'
+import meta from './meta'
 import { THEMES } from './themes'
 
 const ServerModel = lazy(() => import('./story/ServerModel'))
+/** The post's own colours, sitting on this page's gradient. */
+const PALETTE = { ...THEMES['Tokyo Night'], bg: meta.colors.deep }
 const LAST = STEP_IDS.length - 1
 /** Every step twice, so the model rests on each one before it moves on. */
 const RESTING = STEP_IDS.flatMap((_, step) => [step, step])
@@ -30,7 +33,7 @@ export default function Cover({ active }: DemoProps) {
     <div ref={ref} className="cover-model">
       {near && able ? (
         <Suspense fallback={<CoverDrawing />}>
-          <ServerModel progress={progress} palette={THEMES['Tokyo Night']} labels={[]} alt="" />
+          <ServerModel progress={progress} palette={PALETTE} labels={[]} alt="" />
         </Suspense>
       ) : (
         <CoverDrawing />

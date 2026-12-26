@@ -17,7 +17,7 @@ export const Route = createFileRoute('/$locale/$slug')({
       locale: params.locale,
       ...meta.search[params.locale],
       image: shareImages[params.locale],
-      themeColor: meta.color,
+      themeColor: meta.colors.deep,
       post: meta,
     })
     return {

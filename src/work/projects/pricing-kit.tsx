@@ -140,8 +140,7 @@ export default {
   id: 'pricing-kit',
   kind: 'library',
   date: '2026-12-12',
-  pin: 1,
-  color: '#1d3fc4',
+  colors: { deep: '#3f0a3c', main: '#c0185a', side: '#8a24a8', glow: '#ffab3d' },
   href: 'https://github.com/mi3lix9/pricing-kit',
   text: {
     en: {

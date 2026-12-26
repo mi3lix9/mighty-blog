@@ -19,7 +19,7 @@ export const Route = createFileRoute('/$locale/')({
       title: homeTitle(params.locale),
       description: SITE[params.locale].intro,
       image: shareImages[`../../share/${params.locale}.jpg`],
-      themeColor: WORK[0]!.color,
+      themeColor: WORK[0]!.colors.deep,
     })
     return {
       meta: head.meta,

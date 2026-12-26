@@ -23,11 +23,8 @@ export const LANGUAGE: Record<
 export const formatNumber = (n: number, locale: Locale) =>
   new Intl.NumberFormat(LANGUAGE[locale].intl).format(n)
 
-export const formatDate = (iso: string, locale: Locale) =>
-  new Intl.DateTimeFormat(LANGUAGE[locale].intl, {
-    dateStyle: 'long',
-    timeZone: 'UTC',
-  }).format(new Date(iso))
+/** 2026-12-26 becomes 26-12-2026. Show it left to right in every language. */
+export const formatDate = (iso: string) => iso.split('-').reverse().join('-')
 
 /** Words of the site itself. Posts and projects keep theirs in their own files. */
 const en = {

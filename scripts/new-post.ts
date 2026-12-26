@@ -21,7 +21,7 @@ const files: Record<string, string> = {
 export default {
   slug: '${slug}',
   date: '${today}',
-  color: '#0b5a55',
+  colors: { deep: '#062c38', main: '#0f766e', side: '#3f37c9', glow: '#35c9a5' },
   text: {
     en: { title: 'Title', line: 'A few words', summary: 'One sentence.' },
     ar: { title: 'العنوان', line: 'بضع كلمات', summary: 'جملة واحدة.' },

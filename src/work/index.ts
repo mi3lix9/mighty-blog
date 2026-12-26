@@ -9,7 +9,7 @@ const posts = POSTS.map(
     id: meta.slug,
     kind: 'writing',
     date: meta.date,
-    color: meta.color,
+    colors: meta.colors,
     text: {
       en: { ...meta.text.en, body: meta.text.en.summary },
       ar: { ...meta.text.ar, body: meta.text.ar.summary },
@@ -19,8 +19,7 @@ const posts = POSTS.map(
   }),
 )
 
-const place = ({ pin = Infinity }: Work) => pin
-
+/** Newest first. */
 export const WORK: Work[] = [...Object.values(projects), ...posts].sort((a, b) =>
-  place(a) === place(b) ? b.date.localeCompare(a.date) : place(a) - place(b),
+  b.date.localeCompare(a.date),
 )

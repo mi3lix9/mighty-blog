@@ -33,7 +33,7 @@ function Invoice({ active, locale }: DemoProps) {
   const [done, setDone] = useSequence(active, PAUSES)
   return (
     <div className="invoice-demo">
-      <ol className="invoice-steps">
+      <ol className="paper invoice-steps">
         {text.steps.map((step, i) => (
           <li key={step}>
             <button
@@ -102,8 +102,7 @@ export default {
   id: 'fatoora-kit',
   kind: 'library',
   date: '2026-12-09',
-  pin: 2,
-  color: '#0b6148',
+  colors: { deep: '#062c38', main: '#0f766e', side: '#3f37c9', glow: '#35c9a5' },
   href: 'https://github.com/mi3lix9/fatoora-kit',
   simulated: true,
   text: {

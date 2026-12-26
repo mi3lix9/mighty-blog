@@ -1,23 +1,44 @@
-/* Each piece of work has a colour. The one on screen colours the whole page. */
+/* Each piece of work has a gradient. The one on screen colours the whole page. */
 @property --c {
   syntax: '<color>';
   inherits: true;
-  initial-value: #1d3fc4;
+  initial-value: #6d28d9;
+}
+@property --side {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #b8209c;
+}
+@property --deep {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #190c40;
+}
+@property --glow {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #ff8a3d;
 }
 :root:has(.home) {
   scroll-snap-type: y mandatory;
 }
 .home {
-  --tint: color-mix(in oklab, var(--c) 9%, #fff);
-  --rule: color-mix(in oklab, var(--c) 24%, #fff);
-  --strong: color-mix(in oklab, var(--c) 45%, #0c0d14);
-  --soft: color-mix(in oklab, var(--c) 34%, #3a3d49);
+  --tint: color-mix(in oklab, var(--deep) 62%, #000);
+  --rule: #ffffff26;
+  --strong: #fff;
+  --soft: #ffffffc4;
+  color-scheme: dark;
   display: grid;
   grid-template-columns: clamp(300px, 29vw, 430px) minmax(0, 1fr);
+  --sweep: linear-gradient(100deg, var(--c), var(--side));
   background: var(--tint);
   color: var(--strong);
   font-size: 16px;
-  transition: --c 0.6s ease;
+  transition:
+    --c 0.7s ease,
+    --side 0.7s ease,
+    --deep 0.7s ease,
+    --glow 0.7s ease;
 
   :focus-visible {
     outline-offset: 2px;
@@ -34,6 +55,19 @@
   height: 100svh;
   min-height: 540px;
   align-self: start;
+  /* The same gradient as the screen beside it, almost out. */
+  background:
+    radial-gradient(
+      90% 34% at 10% 100%,
+      color-mix(in oklab, var(--glow) 34%, transparent),
+      transparent
+    ),
+    radial-gradient(
+      120% 46% at 90% 92%,
+      color-mix(in oklab, var(--side) 46%, transparent),
+      transparent
+    ),
+    var(--tint);
 }
 .me,
 .index {
@@ -117,7 +151,7 @@
     inset: auto 10px 2px;
     height: 3px;
     border-radius: 3px;
-    background: var(--c);
+    background: var(--sweep);
   }
 }
 .index nav {
@@ -137,7 +171,7 @@
       transition: color 0.25s;
     }
     &:hover:not([aria-current]) {
-      background: color-mix(in oklab, var(--c) 9%, transparent);
+      background: #ffffff14;
     }
     &[aria-current] > * {
       color: #fff;
@@ -147,7 +181,7 @@
     position: absolute !important;
     inset: 0;
     border-radius: 12px;
-    background: var(--c);
+    background: var(--sweep);
   }
   time,
   span {
@@ -171,9 +205,35 @@
   min-height: 540px;
   scroll-snap-align: start;
   scroll-snap-stop: always;
-  background: var(--c);
+  position: relative;
+  isolation: isolate;
+  background: var(--deep);
   color: #fff;
   overflow: clip;
+
+  /* Wide soft bands, tilted and drifting. Bright in the middle, where the demo is, and dark
+     above and below it, where the words are. */
+  &::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: -30%;
+    background:
+      radial-gradient(34% 13% at 62% 60%, var(--glow), transparent),
+      radial-gradient(52% 17% at 44% 52%, var(--side), transparent),
+      radial-gradient(60% 21% at 60% 47%, var(--c), transparent),
+      radial-gradient(46% 16% at 30% 66%, var(--c), transparent);
+    rotate: -24deg;
+    animation: drift 22s ease-in-out infinite alternate;
+  }
+}
+@keyframes drift {
+  from {
+    transform: translate(-4%, 2%) scale(1);
+  }
+  to {
+    transform: translate(5%, -3%) scale(1.14) rotate(9deg);
+  }
 }
 .reel-body {
   height: 100%;
@@ -217,7 +277,7 @@
   padding: 10px 22px;
   border-radius: 99px;
   background: #fff;
-  color: color-mix(in oklab, var(--c) 80%, #000);
+  color: color-mix(in oklab, var(--deep) 88%, var(--c));
   font-weight: 700;
   text-decoration: none;
   white-space: nowrap;
@@ -306,10 +366,11 @@
 
 /* ---------- demos ---------- */
 .paper {
-  background: #fff;
-  color: #14161f;
+  background: color-mix(in oklab, var(--deep) 55%, #08060fdd);
+  color: #fff;
+  border: 1px solid #ffffff2b;
   border-radius: 18px;
-  box-shadow: 0 24px 60px color-mix(in oklab, var(--c) 55%, #000);
+  box-shadow: 0 24px 60px color-mix(in oklab, var(--deep) 80%, #000);
 
   button {
     min-height: 38px;
@@ -321,6 +382,7 @@
   }
 }
 .order {
+  --bar: color-mix(in oklab, var(--c) 72%, #fff);
   width: min(560px, 100%);
   padding: clamp(16px, 3.4svh, 34px) clamp(18px, 2.4vw, 32px);
   font-variant-numeric: tabular-nums;
@@ -340,10 +402,10 @@
     background: var(--key);
   }
   [data-key='net'] {
-    --key: var(--c);
+    --key: var(--bar);
   }
   [data-key='vat'] {
-    --key: #ff9d42;
+    --key: var(--glow);
   }
   .order-total {
     font-size: clamp(24px, 2.6vw, 32px);
@@ -360,7 +422,7 @@
   align-items: center;
   gap: 14px;
   padding-block: 9px;
-  border-bottom: 1px solid #dfe3ef;
+  border-bottom: 1px solid var(--rule);
   font-size: 18px;
 
   > .amount {
@@ -374,12 +436,12 @@
   text-align: center;
 
   button {
-    background: color-mix(in oklab, var(--c) 11%, #fff);
-    color: var(--c);
+    background: #ffffff1c;
+    color: #fff;
     font-size: 20px;
 
     &:hover {
-      background: color-mix(in oklab, var(--c) 20%, #fff);
+      background: #ffffff33;
     }
   }
 }
@@ -396,11 +458,11 @@
   i {
     flex: 100;
     border-radius: 4px;
-    background: var(--c);
+    background: var(--bar);
   }
   i + i {
     flex: 15;
-    background: #ff9d42;
+    background: var(--glow);
   }
 }
 
@@ -414,6 +476,7 @@
 .invoice-steps {
   display: grid;
   gap: 4px;
+  padding: clamp(12px, 2.4svh, 22px) clamp(14px, 2vw, 26px);
 
   button {
     display: flex;
@@ -441,6 +504,9 @@
   }
 }
 .invoice {
+  /* Paper stays paper, and its code has to scan. */
+  background: #fff;
+  color: #14161f;
   position: relative;
   aspect-ratio: 3 / 4;
   max-height: 100%;
@@ -509,7 +575,7 @@
   padding: 10px 16px;
   border-radius: 18px;
   border-end-start-radius: 5px;
-  background: #eceaf3;
+  background: #ffffff1f;
 
   &[data-mine] {
     align-self: flex-end;
@@ -523,7 +589,7 @@
     margin-top: 6px;
     padding: 7px 12px;
     border-radius: 9px;
-    background: #211b2e;
+    background: #00000066;
     color: #fff;
   }
 }
@@ -535,8 +601,7 @@
 
   button {
     padding-inline: 16px;
-    background: #fff;
-    box-shadow: inset 0 0 0 1.5px color-mix(in oklab, var(--c) 45%, #fff);
+    background: #ffffff1c;
 
     &:first-child {
       background: var(--c);
@@ -547,7 +612,7 @@
 .chat-again {
   align-self: center;
   padding-inline: 14px;
-  color: var(--c);
+  color: var(--glow);
 }
 .typing {
   display: flex;
@@ -558,7 +623,7 @@
     width: 8px;
     height: 8px;
     border-radius: 50%;
-    background: #8b83a0;
+    background: #ffffffc4;
     animation: typing 1s infinite;
   }
   i:nth-child(2) {
@@ -600,7 +665,7 @@
     margin-inline: -8px;
     padding-inline: 8px;
     border-radius: 6px;
-    background: #ffe3d3;
+    background: color-mix(in oklab, var(--glow) 26%, transparent);
     color: inherit;
     font-weight: 700;
   }
@@ -618,7 +683,7 @@
   width: 48px;
   padding: 3px;
   border-radius: 99px;
-  background: #6f727e;
+  background: #ffffff4d;
   transition: background-color 0.25s;
 
   i {
@@ -633,22 +698,25 @@
   }
 }
 .mcp-tools {
-  min-height: 118px;
+  min-height: 150px;
+  padding: 18px 20px;
 
-  .paper {
+  .mcp-tool,
+  p {
     margin-top: 12px;
-    padding: 14px 18px;
+    padding: 12px 16px;
+    border-radius: 12px;
+  }
+  .mcp-tool {
+    background: #ffffff1c;
+  }
+  p {
+    border: 1.5px dashed #ffffff80;
   }
   code {
     display: block;
     font-weight: 700;
-    color: var(--c);
-  }
-  p {
-    margin-top: 12px;
-    padding: 14px 18px;
-    border: 1.5px dashed #ffffff90;
-    border-radius: 18px;
+    color: var(--glow);
   }
 }
 
@@ -695,7 +763,7 @@
     i {
       display: block;
       height: 100%;
-      background: var(--c);
+      background: var(--sweep);
       transform-origin: left;
       transition: scale 0.35s;
 
@@ -736,6 +804,11 @@
       width: 24px;
     }
   }
+  .invoice-stamp {
+    font-size: 14.5px;
+    padding-inline: 7px;
+    inset-inline-end: 10px;
+  }
   .invoice {
     width: min(236px, 62vw);
     padding: 18px;
@@ -751,7 +824,7 @@
 /* Small phones */
 @media (max-width: 820px) and (max-height: 620px) {
   .reel-demo > :not(.cover-model) {
-    zoom: 0.8;
+    zoom: 0.74;
   }
 }
 /* Too low for a full screen each: scroll freely. */

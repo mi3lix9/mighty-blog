@@ -64,13 +64,13 @@ function Tools({ active, locale }: DemoProps) {
           {text.toggle}
         </button>
       </div>
-      <div className="mcp-tools">
+      <div className="paper mcp-tools">
         <b>{text.tools}</b>
         <AnimatePresence mode="popLayout" initial={false}>
           {shared ? (
             <motion.div
               key="tool"
-              className="paper"
+              className="mcp-tool"
               initial={{ opacity: 0, y: -26, scale: 0.9 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, scale: 0.9 }}
@@ -99,7 +99,7 @@ export default {
   id: 'orpc-mcp',
   kind: 'library',
   date: '2025-06-19',
-  color: '#b5331a',
+  colors: { deep: '#3b0b22', main: '#c2361a', side: '#a01c9f', glow: '#ffa24a' },
   href: 'https://github.com/mi3lix9/orpc-mcp',
   simulated: true,
   text: {

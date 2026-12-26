@@ -2,14 +2,20 @@ import { useHotkeys } from '@tanstack/react-hotkeys'
 import { Link } from '@tanstack/react-router'
 import { LayoutGroup, motion, useInView } from 'motion/react'
 import { type CSSProperties, useEffect, useRef, useState } from 'react'
-import { type Locale, SITE } from '#/i18n'
+import { formatDate, type Locale, SITE } from '#/i18n'
 import { LocaleSwitch } from '#/kit/LocaleSwitch'
 import { WORK } from '#/work'
 import { KINDS, type Kind, type Work } from '#/work/types'
 
 type Filter = 'all' | Kind
 const FILTERS: Filter[] = ['all', ...KINDS]
-const paint = (work: Work) => ({ '--c': work.color }) as CSSProperties
+const paint = ({ colors }: Work) =>
+  ({
+    '--c': colors.main,
+    '--side': colors.side,
+    '--deep': colors.deep,
+    '--glow': colors.glow,
+  }) as CSSProperties
 
 /**
  * Two sides that move together: who I am and everything I made on one, and on the other each
@@ -83,7 +89,9 @@ export function Home({ locale }: { locale: Locale }) {
                 <b>
                   <bdi>{work.text[locale].title}</bdi>
                 </b>
-                <time dateTime={work.date}>{work.date.slice(0, 4)}</time>
+                <time dateTime={work.date} dir="ltr">
+                  {formatDate(work.date)}
+                </time>
                 <span>{work.text[locale].line}</span>
               </a>
             ))}
